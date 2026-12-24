@@ -1,0 +1,13 @@
+{
+  "name": "SILVER - Asistente personal",
+  "short_name": "SILVER",
+  "description": "Asistente personal SILVER",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a12",
+  "theme_color": "#050a12",
+  "icons": [
+    {"src":"iconos/silver.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

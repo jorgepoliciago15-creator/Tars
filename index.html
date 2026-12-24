@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a12">
+  <meta name="description" content="SILVER, asistente personal.">
+  <title>SILVER 2.0</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/silver.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SILVER inicio"><span class="brand-mark">S</span><span>SILVER<small>PERSONAL AI</small></span></a>
+    <nav><button class="nav-btn active" data-view="inicio">Inicio</button><button class="nav-btn" data-view="sistema">Sistema</button><button id="installBtn" class="install-btn" hidden>Instalar</button></nav>
+  </header>
+
+  <main id="inicio" class="view">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> SISTEMA <b id="systemLabel">EN ESPERA</b></div>
+      <div class="orb-wrap"><div class="orb"><div class="orb-core"></div><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></div></div>
+      <div class="greeting"><p id="greeting">BUENAS</p><h1>Hola, <span id="userName" contenteditable="true" spellcheck="false">Jorge</span>.</h1><div id="dateLine" class="muted"></div></div>
+      <div class="clock" id="clock">--:--:--</div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel chat-panel">
+        <div class="panel-head"><div><span class="eyebrow">INTERFAZ PRINCIPAL</span><h2>Conversación</h2></div><span class="status-dot" title="Interfaz activa"></span></div>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="message silver"><span class="speaker">SILVER</span><p>Estoy en línea. Todavía estoy configurando mi conexión de IA. Mientras tanto, puedo responder con funciones básicas.</p></div>
+        </div>
+        <form id="chatForm" class="composer">
+          <input id="messageInput" autocomplete="off" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
+          <button class="send-btn" type="submit" aria-label="Enviar">➤</button>
+        </form>
+        <div class="chat-actions"><button id="micBtn" class="ghost-btn">🎙 Hablar</button><button id="voiceBtn" class="ghost-btn" aria-pressed="false">🔊 Voz desactivada</button><button id="clearBtn" class="ghost-btn">Limpiar chat</button></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel compact">
+          <span class="eyebrow">ESTADO</span><h2>Centro de control</h2>
+          <div class="stat"><span>Conexión</span><b id="connectionState">Comprobando…</b></div>
+          <div class="stat"><span>Motor de IA</span><b id="aiState">Sin configurar</b></div>
+          <div class="stat"><span>Voz del navegador</span><b id="voiceState">Comprobando…</b></div>
+        </section>
+        <section class="panel compact">
+          <span class="eyebrow">ACCESO RÁPIDO</span><h2>Herramientas</h2>
+          <button id="timeBtn" class="tool-btn">Consultar hora <span>↗</span></button>
+          <button id="ideaBtn" class="tool-btn">Generar una idea <span>↗</span></button>
+          <button id="searchBtn" class="tool-btn">Buscar en Internet <span>↗</span></button>
+        </section>
+      </aside>
+    </section>
+    <footer> S I L V E R <span>·</span> ASISTENTE PERSONAL <span>·</span> VERSIÓN 2.0</footer>
+  </main>
+
+  <main id="sistema" class="view" hidden>
+    <section class="panel system-panel">
+      <span class="eyebrow">INFORMACIÓN DEL PROYECTO</span><h1>Arquitectura de SILVER</h1>
+      <p class="muted">Esta versión separa la interfaz del servidor. La clave del proveedor de IA debe guardarse únicamente como secreto del servidor.</p>
+      <div class="system-grid">
+        <article><b>Interfaz web</b><span>Chat, reloj, voz y panel de control.</span><em class="ok">Incluida</em></article>
+        <article><b>Memoria local</b><span>Guarda el nombre y el historial en este navegador.</span><em class="ok">Incluida</em></article>
+        <article><b>Servidor de IA</b><span>Worker preparado; necesita configuración y despliegue.</span><em class="pending">Por configurar</em></article>
+        <article><b>Google</b><span>Gmail y Calendar no están conectados en esta versión.</span><em class="pending">Pendiente</em></article>
+      </div>
+      <div class="notice"><b>Seguridad:</b> no pegues claves API en <code>js/config.js</code>, GitHub ni en el navegador. Sigue el README para guardarlas como secretos del servidor.</div>
+    </section>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/voz.js"></script>
+<script src="js/cerebro.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
